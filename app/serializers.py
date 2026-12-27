@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from app.models import Tenant,EndPoint
+from app.models import Tenant,Service,Event
 
 class TenantSerializer(serializers.ModelSerializer):
     email = serializers.EmailField(error_messages = {'invalid': 'Please enter a valid format'})
@@ -9,13 +9,18 @@ class TenantSerializer(serializers.ModelSerializer):
         read_only_fields = ['id','registered_date','auth_key']
 
 
-class EndpointSerializer(serializers.ModelSerializer):
+class ServiceSerializer(serializers.ModelSerializer):
     class Meta:
-        model = EndPoint
+        model = Service
         read_only_fields = ['id','signing_key','registered_date']
         exclude=["system"]
 
-class EndpointViewSerializer(serializers.ModelSerializer):
+class ServiceViewSerializer(serializers.ModelSerializer):
     class Meta:
-        model = EndPoint
+        model = Service
         exclude=['signing_key']
+
+class EventSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Event
+        exclude = ["system"]

@@ -12,9 +12,7 @@ class TenantAPIKeyAuthentication(BaseAuthentication):
         if not auth_header:
             raise AuthenticationFailed("Missing header")
         scheme,raw_key = auth_header.split(" ",1)
-        print(f"RAW KEY : {raw_key}")
         hashed_key = hash_auth_key(raw_key)
-        print(f"HASHED key : {hashed_key}")
         tenant = Tenant.objects.filter(auth_key=hashed_key).first()
         if not tenant:
             raise AuthenticationFailed("Invalid Authorization key")
