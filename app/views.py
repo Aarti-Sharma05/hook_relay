@@ -8,13 +8,24 @@ from app.services.endpoint import create_Service,get_Services,get_Service,update
 from app.utils.authentication import TenantAPIKeyAuthentication
 from rest_framework.permissions import IsAuthenticated
 from app.services.events import create_event
+from app.tasks.event_task import deliver_event
 
+class TestView(APIView):
+    '''Test view .........'''
+
+    def post(self,request):
+        '''Test endpoint'''
+        print(request.body)
+        print("_______________________________")
+        return Response(
+            {"message":"Successfully test service triggered"}
+            ,status=status.HTTP_200_OK
+        )
 
 class TenantView(APIView):
 
     def post(self,request):
         '''Sign up for system '''
-
         serialized_data=TenantSerializer(data = request.data)
         serialized_data.is_valid(raise_exception=True)
         tenant,raw_key= create_tenant(
@@ -29,7 +40,6 @@ class TenantView(APIView):
         )
 
 class ServiceView(APIView):
-
     authentication_classes=[TenantAPIKeyAuthentication]
     permission_classes=[IsAuthenticated]
 
@@ -97,7 +107,7 @@ class EventView(APIView):
         serialized_data.is_valid(raise_exception=True)
         data = create_event(serialized_data.validated_data,request.user)
         response = EventSerializer(data).data
-
+        deliver_event.delay(response["event_id"])
         return Response(
             data=response,
             status=status.HTTP_201_CREATED

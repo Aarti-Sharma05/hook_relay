@@ -4,13 +4,13 @@ from app.utils.security import generate_secret_key,hash_auth_key
 def create_Service(data,tenant):
     raw_signing_key = generate_secret_key()
     hashed_key = hash_auth_key(raw_signing_key)
-    Service = Service.objects.create(
+    service = Service.objects.create(
         **data,
         system=tenant,
         signing_key = hashed_key
     )
 
-    return Service,raw_signing_key
+    return service,raw_signing_key
 
 def get_Services(tenant):
     Services = Service.objects.filter(system=tenant)
@@ -23,8 +23,8 @@ def update_Service(tenant,data,service_id):
     return updated_Service
 
 def get_Service(tenant,id):
-    Service = Service.objects.filter(system=tenant,id=id).first()
-    return Service
+    service = Service.objects.filter(system=tenant,id=id).first()
+    return service
 
 def delete_Service(tenant,id):
     data = Service.objects.filter(system=tenant,id=id).delete()

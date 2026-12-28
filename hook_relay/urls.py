@@ -17,8 +17,10 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path,include
 from app import urls
+from app.views import TestView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('test-endpoint',TestView.as_view()),
     path('tenant/',include('app.urls'))
 ]
