@@ -9,5 +9,5 @@ def create_event(data,tenant):
     return event
 
 def get_services(data,tenant):
-    services = Service.objects.filter(event_types__contains=data["event_occurred"],system=tenant)
+    services = Service.objects.filter(event_types=data["event_occurred"],system=tenant)
     return services

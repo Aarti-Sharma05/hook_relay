@@ -32,7 +32,8 @@ class Event(models.Model):
     '''Model representing events '''
 
     event_id = models.BigAutoField(primary_key=True)
-    event_occurred = models.JSONField(default=list)
+    event_occurred = models.CharField(max_length=255)
+    payload = models.JSONField(default=dict)
 
     system = models.ForeignKey(Tenant,on_delete=models.CASCADE)
     services = models.ManyToManyField(Service,related_name="events",blank=True)
